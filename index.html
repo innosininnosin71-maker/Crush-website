@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>မမ မြတ်နိုးဦးရေ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, "Noto Sans Myanmar", sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #ffc1d8);
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 500px;
+      padding: 45px 25px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 30px;
+      box-shadow: 0 10px 35px rgba(255, 80, 130, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .emoji {
+      font-size: 65px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 10px 0 25px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .message {
+      font-size: 22px;
+      line-height: 1.8;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-size: 18px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    .love {
+      background: #ff668f;
+      color: white;
+    }
+
+    .not-love {
+      background: white;
+      color: #ff4f7b;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 21px;
+      color: #ff3970;
+      font-weight: bold;
+      min-height: 30px;
+    }
+
+    .sad-message {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .sad {
+      font-size: 45px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 25px;
+      animation: float 5s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="emoji">🥺❤️</div>
+
+    <h1>မမ မြတ်နိုးဦးရေ</h1>
+
+    <div class="message">
+      မမ ကျွန်တော်ကို ချစ်သေးလားဗျ 🥺
+    </div>
+
+    <div class="buttons">
+
+      <button class="love" onclick="chooseLove()">
+        ချစ်သေးတယ် ❤️
+      </button>
+
+      <button class="not-love" onclick="chooseNotLove()">
+        မချစ်တော့ဘူး 💔
+      </button>
+
+    </div>
+
+    <div id="result"></div>
+
+    <div id="sadMessage"></div>
+
+  </div>
+
+  <script>
+
+    function chooseLove() {
+
+      document.getElementById("result").innerHTML =
+        "တကယ်လား မမရယ် 😭❤️";
+
+      document.getElementById("sadMessage").innerHTML = "";
+
+      for (let i = 0; i < 15; i++) {
+        setTimeout(createHeart, i * 100);
+      }
+    }
+
+
+    function chooseNotLove() {
+
+      document.getElementById("result").innerHTML =
+        "မမရယ်... 🥺💔";
+
+      document.getElementById("sadMessage").innerHTML =
+        '<div class="sad">😭</div>' +
+        'မချစ်တော့ဘူးလို့တော့ မပြောပါနဲ့ဗျာ 🥺';
+
+    }
+
+
+    function createHeart() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      heart.innerHTML =
+        Math.random() > 0.5 ? "❤️" : "💗";
+
+      heart.style.left =
+        Math.random() * 100 + "vw";
+
+      heart.style.animationDuration =
+        (3 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+  </script>
+
+</body>
+</html>
